@@ -1,0 +1,14 @@
+/.mimocode/
+/.venv/
+/.pytest_cache/
+/.ruff_cache/
+__pycache__/
+*.py[cod]
+/data/
+/artifacts/
+/models/
+.env
+.env.*
+!.env.example
+kaggle.json
+kaggle-access-token

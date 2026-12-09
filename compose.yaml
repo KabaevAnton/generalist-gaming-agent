@@ -1,0 +1,9 @@
+services:
+  runner:
+    build: .
+    image: gga-baseline:local
+    network_mode: none
+    shm_size: 1gb
+    volumes:
+      - ./data/competition:/app/data/competition:ro
+      - ./artifacts:/artifacts
