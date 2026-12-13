@@ -1,0 +1,25 @@
+# Build with an empty context: docker build --pull=false -t gga-drex:local - < Dockerfile.drex
+FROM gga-baseline:local
+LABEL ai.nace.drex.revision="0f438087ae207dda13fabb58997813e5f649ee4c"
+
+USER root
+# Triton's runtime JIT needs a C compiler, even with prebuilt PyTorch wheels.
+RUN apt-get -o Acquire::Retries=2 update \
+    && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Pinned HF requirements.txt plus bitsandbytes for --8bit and the paired vision wheel.
+# Linux/amd64 PyPI torch 2.14.0 ships CUDA 13.0; freeze transitive resolution in time.
+RUN uv pip install --python /app/.venv/bin/python --no-cache \
+        --default-index https://pypi.org/simple --exclude-newer 2026-12-11T00:00:00Z \
+        torch==2.14.0 torchvision==0.29.0 transformers==5.17.0 bitsandbytes==0.50.2 \
+        accelerate==1.15.0 pillow==12.3.0 safetensors==0.8.0 numpy==2.5.5 \
+        'huggingface-hub>=1.10,<2' flash-linear-attention==0.5.2 kernels==0.16.1 \
+    && uv pip check --python /app/.venv/bin/python \
+    && python -c "import torch; assert torch.version.cuda == '13.0', torch.version.cuda"
+
+# Mount the pinned HF snapshot read-only here: neither loader nor weights enter the build.
+ENV HF_HUB_OFFLINE=1 \
+    PYTHONPATH=/weights/code:${PYTHONPATH}
+USER runner
+CMD ["python", "/weights/inference.py", "--help"]

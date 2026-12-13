@@ -1,9 +1,30 @@
+x-runtime: &runtime
+  build: .
+  image: gga-baseline:local
+  network_mode: none
+  shm_size: 1gb
+
 services:
   runner:
-    build: .
-    image: gga-baseline:local
-    network_mode: none
-    shm_size: 1gb
+    <<: *runtime
     volumes:
       - ./data/competition:/app/data/competition:ro
       - ./artifacts:/artifacts
+
+  train:
+    <<: *runtime
+    volumes:
+      - ./data/competition:/app/data/competition:ro
+      - ./data/splits-v1/train:/games:ro
+      - ./artifacts/train:/artifacts
+    entrypoint: ["python", "-m", "gga_agent.play_split"]
+    command: ["--list"]
+
+  test:
+    <<: *runtime
+    volumes:
+      - ./data/competition:/app/data/competition:ro
+      - ./data/splits-v1/test:/games:ro
+      - ./artifacts/test:/artifacts
+    entrypoint: ["python", "-m", "gga_agent.play_split"]
+    command: ["--list"]

@@ -16,6 +16,7 @@ RUN python -c "from pathlib import Path; p = Path('/etc/apt/sources.list.d/debia
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked
+COPY game-splits-v1.json ./
 COPY src/ src/
 COPY tests/ tests/
 

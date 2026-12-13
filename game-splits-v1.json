@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "protocol": {
+    "unit": "whole_game",
+    "train_use": "Repeated play, collection of demonstrations, weight training and selection of prompts and thresholds. For development validation, reserve titles inside train.",
+    "test_use": "Freeze weights, code and prompts before evaluation. No test trajectories, reader state or test results for training or tuning; only normal agent observations during play. Start each evaluation session from the same frozen checkpoint. Within-session memory is allowed. Report per-game raw results and equal-game aggregate, with durations and seeds.",
+    "episode_minutes": 10,
+    "score_caveat": "External game readers and references are provisional, not Kaggle score; the two source packs use different calibrations. Open Jam reference scores were calibrated over two minutes. Do not compare absolute train and test means.",
+    "excluded": {
+      "train": "Require source scoring metadata and nontrivial calibration. Exclude radius_raid (also present in test) and off_line (already an official sample).",
+      "test": "Exclude bounce_back, pulsegrid and a_dark_room due to reported rendering, start or scoring issues; not verified locally and not counted as agent losses."
+    }
+  },
+  "train": {
+    "dataset": "alexchilton/gga-open-jam-games-test-set",
+    "archive": "gga-open-jam-games-test-set.zip",
+    "sha256": "abb962f1cc91eda7dece3e9573471a4d8857b61cb60dae5f9b278f7e4c808feb",
+    "games": [
+      "backspace_figadore", "boing_kat", "bridge_the_gap", "captain_katamov", "cat_out",
+      "dive_and_pick", "falling_down", "far_from_ground_control", "gauntlet_13c", "glitched_15",
+      "hyperspace", "junojs", "lazer_car", "lovely_drive", "pulse", "rainbow_dash",
+      "reverse_ground_battle", "roads", "sopwith_back", "starship_toggle", "stay_off_the_line",
+      "super_section", "terraform"
+    ]
+  },
+  "test": {
+    "dataset": "teddybrown414/gga-practice-pack",
+    "archive": "gga-practice-pack.zip",
+    "sha256": "f45b054cd606552cfbae72d5867ef8711ad2cbf9c5ec8321578f2f3d118f70e2",
+    "games": [
+      "black_hole_square", "canvas_cruiser", "canvas_td", "elematter", "g2048", "klondike",
+      "progress_knight", "puttlab", "radius_raid", "space_huggers", "zero_volt_x"
+    ]
+  }
+}

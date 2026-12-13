@@ -1,0 +1,41 @@
+id	url_or_id	kind	evidence	limitation
+1	https://www.kaggle.com/competitions/generalist-gaming-agent/submissions	Kaggle API	COMPLETE 59599181/59650236	Own team; public only
+2	https://www.kaggle.com/competitions/generalist-gaming-agent/overview/evaluation	Kaggle page API	16 public incl. 4 sample, 16 private, human reference	No per-game results
+3	https://generalistgaming.org/faq/	Organizer FAQ	Benchmark scope and scaling	Not the Kaggle public metric
+4	https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard	Kaggle API	Official scores and team snapshot	No proof of code for a team score
+5	https://www.kaggle.com/datasets/dariushafshar/gga-split-probe-results	Public measurements	CSV of modes, versions, repeats and paired results	Author's export, two turn-mode pairs, not independent Kaggle API verification
+6	https://www.kaggle.com/code/dariushafshar/gga-cpu-only-0-196-public-lb-sample-games-alone	Notebook	Split dispatch and Blarglike solver	Title != score of whole hybrid
+7	https://www.kaggle.com/code/sheroleg/gga-cpu-specialists-adaptive-explorer-no-gpu	Notebook	Trajectory prediction; novelty reward fallback	No isolated hidden score
+8	https://www.kaggle.com/code/martynaplomecka/gga-starter-drex-max-decision-model	Notebook	255 candidate actions and paced reply	Score display indexed; no fresh run
+9	https://www.kaggle.com/code/kozykappa/gga-lb-0-360	Notebook	Timed commitments, history and coach expiry	Four sample solvers included
+10	https://www.kaggle.com/code/kindasomethin/gga-0-415-thinking-coach-fast-actor-turn-mode	Notebook	Mouse turn mode and memory compaction	Title not isolated treatment effect
+11	https://www.kaggle.com/code/alexchilton/gga-0-369-failure-notes-two-frames-measured	Notebook	Two changes plus two reported runs per arm	Cannot attribute gain to one factor
+12	https://www.kaggle.com/code/ozertuu/gga-agent-0-429	Notebook	V22 controller trial on recent frames	Team record not identified with version
+13	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766264	Discussion	Unchanged V21 copy reported 0.358	Participant self-report
+14	https://www.kaggle.com/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround	Model card	Target weights/license/footprint	Disk bytes not peak VRAM
+15	https://www.kaggle.com/models/dfranzen/albucino-qwen3-8-flash-next-drafter	Model card	Drafter not separate coach	Hardware and serving compatibility not tested here
+16	https://www.kaggle.com/competitions/generalist-gaming-agent/overview/code-requirements	Kaggle page API	Offline GPU 96GB, 9 h	Competition-specific
+17	https://www.kaggle.com/competitions/generalist-gaming-agent/rules	Kaggle page API	External data/reasonableness/winner license	Not approval of individual weights
+18	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766295	Discussion	Copy variation, failed reflexes/restart detector, long startup	Authors' and commenters' reports
+19	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766900	Discussion	Supervisory control/rollback/paired-run variance	Author self-report, not general proof
+20	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399	Discussion	NitroGen use question	Participant comments not ruling
+21	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534	Discussion	Question about game-specific controllers	No confirmed ruling in this thread
+22	https://arxiv.org/html/2611.28202v2	Paper	AutoPILOT controller ablation	Different benchmark/time budget/callable controllers
+23	https://arxiv.org/html/2605.18636v1	Paper	SPIKE event and memory ablations	Environment supplies some feedback
+24	https://arxiv.org/html/2403.03186v2	Paper	Cradle grounded duration of input	Paused inference; case evidence
+25	https://arxiv.org/html/2612.02332v1	Paper	Lumine 2 inference memory, held-out combat	Relative mouse; evaluated bosses with setup/mod
+26	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170	Discussion	Participant attempts with Lumine 2	No matched quantitative comparison
+27	https://arxiv.org/html/2601.02427	Paper	NitroGen pretraining vs scratch after fine-tuning	Gamepad, paused, +52% relative not percentage points
+28	https://huggingface.co/nvidia/NitroGen	Model card	493M gamepad policy and weight conditions	Third-party license eligibility unresolved
+29	https://arxiv.org/abs/2601.04575	Paper	Pixels2Play open demonstrations/checkpoints	No GGA result
+30	https://arxiv.org/html/2512.04797	Paper	SIMA 2 held-out MineDojo category coverage	Limited access, not percentage episodes succeeded
+31	https://openai.com/index/vpt/	Authors' research article	VPT inverse dynamics and imitation for Minecraft	Not cross-title benchmark
+32	https://www.kaggle.com/datasets/sefacicek46/gga-visual-action-gameplay-trajectories	Dataset	91441 transitions, only 4 titles	Not independent test data
+33	https://arxiv.org/abs/2505.18134	Paper	VideoGameBench vs Lite	Paused results not comparable to GGA
+34	https://gameworld-project.github.io/	Authors' benchmark	GameWorld vs GameWorld-RT	Different games and progress measures
+35	https://openai.com/index/procgen-benchmark/	Authors' benchmark	Importance of diversity	Unseen levels weaker than unseen games
+36	https://github.com/THUSI-Lab/GameScaling/blob/main/evaluation/README.md	Evaluation code/docs	Default paused vs real-time caveat	Partial reproduction of latest protocols
+37	https://www.kaggle.com/datasets/teddybrown414/gga-practice-pack	Dataset README	14 third-party games and reader provenance	Provisional normalization and mixed game licenses
+38	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766155	Discussion	Three questionable zero scores in practice pack	Not independently reproduced
+39	https://www.kaggle.com/datasets/alexchilton/gga-open-jam-games-test-set	Dataset README	54 games; 33 scored, 25 nontrivial	Local proxy, calibration by author
+40	https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426#3565423	Organizer reply	Online adaptation is part of the challenge	Not a change to the scoring rules

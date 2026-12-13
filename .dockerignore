@@ -1,6 +1,7 @@
 **
 !Dockerfile
 !pyproject.toml
+!game-splits-v1.json
 !uv.lock
 !src/
 !src/**
